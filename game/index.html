@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arcade Nusantara — Mesin Waktu</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #050516; font-family: 'Segoe UI', system-ui, sans-serif; }
+  #game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+  .hud { position: fixed; color: #fff; text-shadow: 0 2px 8px rgba(0,0,0,.8); pointer-events: none; z-index: 5; }
+  #score-wrap { top: 10px; left: 50%; transform: translateX(-50%); text-align: center; }
+  #score-label { font-size: 13px; letter-spacing: 4px; color: #9be8ff; }
+  #score { font-size: 44px; font-weight: 800; line-height: 1; color: #fff; }
+  #combo { font-size: 15px; font-weight: 700; color: #ffc93c; transition: opacity .2s; }
+  #lives { top: 14px; left: 16px; font-size: 17px; font-weight: 700; }
+  #wave { top: 14px; right: 16px; font-size: 17px; font-weight: 700; text-align: right; color: #ff9ecf; }
+  #power { bottom: 14px; left: 16px; font-size: 15px; font-weight: 700; color: #7df9c8; }
+  #hint { bottom: 14px; right: 16px; font-size: 12px; color: rgba(255,255,255,.65); text-align: right; }
+  #banner { top: 34%; left: 50%; transform: translate(-50%, -50%); font-size: 34px; font-weight: 800; letter-spacing: 2px; color: #ffc93c; opacity: 0; transition: opacity .3s; text-align: center; white-space: nowrap; }
+  .screen { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: #fff; background: rgba(4,4,20,.55); z-index: 10; }
+  .screen h1 { font-size: 56px; margin: 0 0 6px; letter-spacing: 3px; color: #fff; text-shadow: 0 0 24px #ff5fa2, 0 4px 0 rgba(0,0,0,.4); }
+  .screen h2 { font-size: 20px; margin: 0 0 18px; letter-spacing: 6px; color: #37e6ff; }
+  .screen p { font-size: 16px; margin: 6px 0; color: #dfe9ff; }
+  .screen .big { font-size: 64px; font-weight: 800; color: #ffc93c; margin: 4px 0; }
+  .screen .key { display: inline-block; border: 1px solid #9be8ff; border-radius: 6px; padding: 2px 10px; margin: 0 2px; font-weight: 700; color: #9be8ff; }
+  #gameover-screen, #pause-screen { display: none; }
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.min.js", "three/addons/": "./vendor/jsm/" } }
+</script>
+</head>
+<body>
+<canvas id="game" aria-label="Arcade Nusantara Mesin Waktu: tembak drone paradoks, kumpulkan power-up, bertahan sebanyak mungkin gelombang"></canvas>
+<div class="hud" id="score-wrap"><div id="score-label">SKOR</div><div id="score">0</div><div id="combo" style="opacity:0"></div></div>
+<div class="hud" id="lives">NYAWA 🚀🚀🚀</div>
+<div class="hud" id="wave">GELOMBANG 1 · MAJAPAHIT</div>
+<div class="hud" id="power"></div>
+<div class="hud" id="hint">WASD/panah gerak · Spasi/klik tembak<br>P jeda · M bisu · R ulang</div>
+<div class="hud" id="banner"></div>
+<div class="screen" id="title-screen">
+  <h1>ARCADE NUSANTARA</h1>
+  <h2>— MESIN WAKTU —</h2>
+  <p>Drone paradoks menyerbu garis waktu. Kendalikan kapal <b>WAKTU</b>,</p>
+  <p>hancurkan mereka gelombang demi gelombang — dari Majapahit sampai Masa Depan.</p>
+  <p style="margin-top:16px"><span class="key">WASD / Panah</span> gerak &nbsp; <span class="key">Spasi / Klik</span> tembak &nbsp; <span class="key">P</span> jeda</p>
+  <p>Kombo kill menaikkan skor sampai x8 · Nyaris kena peluru: +25 · Ambil power-up S / R / P / B</p>
+  <p id="title-best" style="color:#ffc93c;font-weight:700"></p>
+  <p style="margin-top:18px;font-size:18px;font-weight:700">TEKAN ENTER ATAU KLIK UNTUK MULAI</p>
+</div>
+<div class="screen" id="gameover-screen">
+  <h1>GAME OVER</h1>
+  <h2>GARIS WAKTU RUNTUH</h2>
+  <p>SKOR AKHIR</p>
+  <div class="big" id="final-score">0</div>
+  <p id="final-wave"></p>
+  <p id="best-score"></p>
+  <p style="margin-top:18px;font-size:18px;font-weight:700">TEKAN <span class="key">R</span> UNTUK MAIN LAGI</p>
+</div>
+<div class="screen" id="pause-screen">
+  <h1>JEDA</h1>
+  <p>Tekan <span class="key">P</span> untuk lanjut</p>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
